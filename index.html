@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kev Notes IA</title>
+
+  <meta name="theme-color" content="#050913" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- ✅ jsPDF (necesario para Exportar PDF) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <div class="title-row">
+          <h1>Kev Notes IA</h1>
+          <span class="chip">KEV</span>
+        </div>
+        <p class="subtitle">Apuntes → IA → Estudio inteligente</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnClear" class="btn ghost">Limpiar</button>
+      <button id="btnGenerate" class="btn primary">Generar</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- =======================
+         PANEL IZQUIERDO
+         ======================= -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Apuntes base</h2>
+        <span class="muted">Este texto será la base de todo</span>
+      </div>
+
+      <textarea id="notes" class="textarea" placeholder="Pega aquí tus apuntes..."></textarea>
+
+      <div class="form">
+        <div class="field">
+          <label>Materia</label>
+          <input id="subject" class="input" placeholder="Ej: Biología, Historia..." />
+        </div>
+
+        <div class="field">
+          <label>Tema</label>
+          <input id="topic" class="input" placeholder="Ej: Fotosíntesis..." />
+        </div>
+
+        <div class="field">
+          <label>Modo</label>
+          <select id="mode" class="select">
+            <option value="FLASHCARDS">Flashcards</option>
+            <option value="QUIZ">Quiz</option>
+            <option value="RESUMEN">Resumen</option>
+            <option value="PUNTOS">Puntos clave</option>
+            <option value="INVESTIGACION_PROFUNDA">Investigación profunda</option>
+            <option value="INVESTIGACION_PDF">Investigación para PDF</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Nivel</label>
+          <select id="level" class="select">
+            <option value="facil">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="dificil">Difícil</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         PANEL DERECHO
+         ======================= -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Resultado</h2>
+        <div class="status" id="status">Listo ✅</div>
+      </div>
+
+      <div id="result" class="result">
+        <div class="hint">
+          <div class="bolt">⚡</div>
+          <div>
+            <div class="hint-title">Genera algo con tus apuntes</div>
+            <div class="hint-sub">Elige un modo y presiona <b>Generar</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ AQUÍ ESTÁ EL BOTÓN PDF -->
+      <div class="result-actions">
+        <button id="btnCopy" class="btn ghost">Copiar resultado</button>
+        <button id="btnTxt" class="btn ghost">Descargar .txt</button>
+        <button id="btnPdf" class="btn primary">Exportar PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year"></span> Kev Notes IA</span>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    }
+  </script>
+</body>
+</html>
